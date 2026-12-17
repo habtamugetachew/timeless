@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #100E0A;
+  --color-gold: #D8B46A;
+  --color-bronze: #80502E;
+  --color-charcoal: #29231B;
+  --color-ivory: #E8DDC6;
+
+  --font-display: 'Cinzel', serif;
+  --font-editorial: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #100E0A;
+    color: #E8DDC6;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    border: 1px solid #D8B46A;
+    background: #100E0A;
+    color: #E8DDC6;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid #D8B46A;
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #100E0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #29231B;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #80502E;
+  }
+}
+
+.gold-hairline {
+  border-color: rgba(216, 180, 106, 0.22);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #E8DDC6 0%, #D8B46A 48%, #80502E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes portal-departure {
+  0% { opacity: 0; transform: scale(1.25); filter: blur(8px); }
+  30% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes portal-arrival {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.animate-portal-departure {
+  animation: portal-departure 1.15s ease-out both;
+}
+
+.animate-portal-arrival {
+  animation: portal-arrival 1.7s ease-out both;
+}
+
+.portal-activation-flash {
+  background:
+    radial-gradient(circle at 50% 43%, rgba(255, 244, 199, 0.96) 0%, rgba(216, 180, 106, 0.48) 7%, rgba(216, 180, 106, 0.12) 24%, transparent 48%);
+  animation: portal-activation 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes portal-activation {
+  0% { opacity: 0; transform: scale(0.82); filter: blur(14px); }
+  18% { opacity: 0.95; }
+  62% { opacity: 0.72; transform: scale(1.08); filter: blur(4px); }
+  100% { opacity: 0; transform: scale(1.32); filter: blur(18px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-portal-departure,
+  .animate-portal-arrival {
+    animation-duration: 0.01ms;
+  }
+}
